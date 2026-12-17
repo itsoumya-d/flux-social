@@ -1,0 +1,39 @@
+{
+  "country": "SG",
+  "currency": "SGD",
+  "minor_unit_digits": 2,
+  "rules": [
+    {
+      "id": "SG-IRAS-GST-900",
+      "decides": "Prevailing Singapore standard-rated and zero-rated GST rates in basis points",
+      "values": {
+        "standard_rate_bps": 900,
+        "zero_rated_bps": 0,
+        "effective_from": "2024-01-01"
+      },
+      "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": "SG-IRAS-INV-1000",
+      "decides": "Simplified tax invoice total payable ceiling (SGD 1,000 including GST), 30-day issuance, and 5-year record retention",
+      "values": {
+        "simplified_invoice_max_total_cents": 100000,
+        "issue_within_days": 30,
+        "retention_years": 5,
+        "rounding_methods": ["item_by_item", "subtotal"]
+      },
+      "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": "SG-IRAS-REG-1M",
+      "decides": "Compulsory GST registration annual taxable turnover threshold (exceeds SGD 1,000,000)",
+      "values": {
+        "compulsory_turnover_threshold_cents": 100000000
+      },
+      "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/goods-and-services-tax-(gst)-what-it-is-and-how-it-works",
+      "checked_on": "2026-12-17"
+    }
+  ]
+}

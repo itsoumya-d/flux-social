@@ -1,0 +1,23 @@
+{
+  "checked_on": "2026-12-17",
+  "sources": [
+    {
+      "id": "SG-IRAS-GST-RATES",
+      "country": "SG",
+      "title": "IRAS Current GST Rates",
+      "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates"
+    },
+    {
+      "id": "SG-IRAS-INVOICING-CUSTOMERS",
+      "country": "SG",
+      "title": "IRAS Invoicing Customers",
+      "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers"
+    },
+    {
+      "id": "SG-IRAS-GST-BASICS",
+      "country": "SG",
+      "title": "IRAS GST What It Is and How It Works",
+      "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/goods-and-services-tax-(gst)-what-it-is-and-how-it-works"
+    }
+  ]
+}
