@@ -32,6 +32,26 @@ These tests execute the complete production posts action module with Node's buil
 
 This is a fail-closed dispatch guard, not a complete approval workflow: review-required posts still use the existing `draft` status, the approval queue expects `pending_review`, and approval does not yet dispatch to the publisher. These tests do not verify UI, authentication integration, database policies or real provider delivery. The existing build/lint CI does not run this command automatically.
 
+## Country Tax & Invoice Packs (`US` + `SG`)
+
+`calculateInvoiceTax` (`lib/country-tax-pack.ts`) loads integer-cent tax and invoicing rules from `packs/<country>/rules.json` (rules as of `2026-12-17`) with an explicit `country` parameter (default: `US`; unknown countries throw `UnsupportedCountryError`).
+
+| Country | Currency | Rule Pack | Coverage Summary |
+|---|---|---|---|
+| `US` (default) | `USD` | [`packs/us/rules.json`](./packs/us/rules.json) | Existing USD pricing baseline (`$0` / `$29` in cents) |
+| `SG` | `SGD` | [`packs/sg/rules.json`](./packs/sg/rules.json) | IRAS 9% standard / 0% zero-rated GST, `S$1,000` simplified tax invoice ceiling, `S$1,000,000` registration threshold (`sources.lock.json`) |
+
+```bash
+node --experimental-vm-modules --test tests/country-pack-sg.test.mjs
+```
+
+Measured via `node --experimental-vm-modules --test tests/country-pack-sg.test.mjs`: `0/3` official IRAS worked examples supported before (`COUNTRY_PACK_NOT_FOUND`) -> **`3/3` IRAS worked examples exact to the cent (`6/6` tests passing)** after.
+
+### Not covered yet
+- Reverse charge, Overseas Vendor Registration (OVR), InvoiceNow transmission scheduling, and Customer Accounting for prescribed goods are not modeled yet.
+- State/local US sales tax nexus rates vary by state and are left unmodeled (`default_tax_rate_bps: 0`).
+- **Not legal or tax advice - check the official source.**
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

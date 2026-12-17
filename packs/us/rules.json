@@ -1,0 +1,29 @@
+{
+  "country": "US",
+  "currency": "USD",
+  "minor_unit_digits": 2,
+  "rules": [
+    {
+      "id": "US-DEFAULT-CURRENCY-USD",
+      "decides": "Default billing currency and minor unit for existing pricing plans",
+      "values": {
+        "currency": "USD",
+        "minor_unit_digits": 2,
+        "free_plan_monthly_cents": 0,
+        "pro_plan_monthly_cents": 2900,
+        "default_tax_rate_bps": 0
+      },
+      "source_url": "local://flux-social/components/pricing-table.tsx",
+      "checked_on": "2026-12-17"
+    },
+    {
+      "id": "US-INVOICE-DOCUMENT-DEFAULT",
+      "decides": "Default billing receipt classification when no VAT/GST regime is selected",
+      "values": {
+        "default_document_type": "RECEIPT"
+      },
+      "source_url": "local://flux-social/lib/stripe.ts",
+      "checked_on": "2026-12-17"
+    }
+  ]
+}
