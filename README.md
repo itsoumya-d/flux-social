@@ -52,6 +52,19 @@ Measured via `node --experimental-vm-modules --test tests/country-pack-sg.test.m
 - State/local US sales tax nexus rates vary by state and are left unmodeled (`default_tax_rate_bps: 0`).
 - **Not legal or tax advice - check the official source.**
 
+## Support Escalation & Repeat-Issue Triage (`lib/support-escalation.ts`)
+
+`triageSupportTicket` and `evaluateSupportTriageSuite` route support tickets across `supabase`, `stripe`, `cloudflare`, `dns`, `temporal`, `auth`, and `billing` into `auto_resolve`, `kb_update_and_reply`, `escalate_human_oncall`, or `escalate_product_bug`, tracking repeat-signature thresholds, secret redaction, deterministic SHA-256 signature digests, and fail-safe `diagnosticsProbe` callbacks.
+
+```bash
+node --experimental-vm-modules --test tests/support-escalation.test.mjs
+```
+
+Measured via `node --experimental-vm-modules --test tests/support-escalation.test.mjs` across 12 fixed scenarios: confidence-only baseline **`4 / 12` (`0.3333`)** -> `triageSupportTicket` **`12 / 12` (`1.0000`)** (`7/7` tests passing).
+
+### Limits
+- Evaluates structured ticket objects and synchronous `diagnosticsProbe` callbacks offline without calling external ticketing, Grafana, Temporal, or LLM APIs during CI.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
