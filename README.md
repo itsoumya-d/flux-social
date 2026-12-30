@@ -85,3 +85,13 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Native core (Rust)
+
+`rust/calculate_invoice_tax` is the Rust version of `calculateInvoiceTax` in `lib/country-tax-pack.ts`. It calculates US and Singapore invoice tax totals, net GST payable, compulsory registration checks, and document classifications in integer minor units using checked `i64` arithmetic.
+
+Why native: It runs without a Node runtime, enforces `#![forbid(unsafe_code)]`, and turns invalid inputs or integer overflows into typed `TaxError` values instead of rounding or crashing.
+
+Run its tests: `cd rust && cargo test --all`
+
+Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/calculate_invoice_tax.json`, which `scripts/native_fixtures.mjs` writes by running the original.
