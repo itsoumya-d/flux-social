@@ -65,6 +65,12 @@ Measured via `node --experimental-vm-modules --test tests/support-escalation.tes
 ### Limits
 - Evaluates structured ticket objects and synchronous `diagnosticsProbe` callbacks offline without calling external ticketing, Grafana, Temporal, or LLM APIs during CI.
 
+## Integration with `llm-control-plane`
+
+[`llm-control-plane`](https://github.com/itsoumya-d/llm-control-plane) calls this repo's public `lib/support-escalation.ts` (`triageSupportTicket`) export via Node subprocess to validate ticket bounds, redact secrets, and chain SHA-256 audit receipts (`4/10` baseline -> `10/10` matched on fixed fixtures).
+Run from `llm-control-plane`: `python3 integrations/flux-social/adapter.py --eval --flux-social-dir ../flux-social`
+
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
