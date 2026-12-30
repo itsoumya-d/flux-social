@@ -1,0 +1,304 @@
+{
+  "unit": "calculate_invoice_tax",
+  "source": "lib/country-tax-pack.ts:calculateInvoiceTax",
+  "cases": [
+    {
+      "name": "sg_standard_simplified",
+      "args": [
+        {
+          "country": "SG",
+          "itemsCents": [
+            10000,
+            20000
+          ],
+          "supplyType": "standard",
+          "sellerGstRegistered": true,
+          "customerGstRegistered": true
+        }
+      ],
+      "expected": {
+        "country": "SG",
+        "currency": "SGD",
+        "subtotalCents": 30000,
+        "taxRateBps": 900,
+        "taxCents": 2700,
+        "totalCents": 32700,
+        "netGstPayableCents": 2700,
+        "gstRegistrationRequired": false,
+        "documentType": "SIMPLIFIED_TAX_INVOICE",
+        "appliedRuleIds": [
+          "SG-IRAS-GST-900",
+          "SG-IRAS-INV-1000",
+          "SG-IRAS-REG-1M"
+        ]
+      }
+    },
+    {
+      "name": "sg_standard_tax_invoice",
+      "args": [
+        {
+          "country": "SG",
+          "itemsCents": [
+            100000
+          ],
+          "supplyType": "standard",
+          "sellerGstRegistered": true,
+          "customerGstRegistered": true
+        }
+      ],
+      "expected": {
+        "country": "SG",
+        "currency": "SGD",
+        "subtotalCents": 100000,
+        "taxRateBps": 900,
+        "taxCents": 9000,
+        "totalCents": 109000,
+        "netGstPayableCents": 9000,
+        "gstRegistrationRequired": false,
+        "documentType": "TAX_INVOICE",
+        "appliedRuleIds": [
+          "SG-IRAS-GST-900",
+          "SG-IRAS-INV-1000",
+          "SG-IRAS-REG-1M"
+        ]
+      }
+    },
+    {
+      "name": "sg_zero_rated_commercial",
+      "args": [
+        {
+          "country": "SG",
+          "itemsCents": [
+            50000
+          ],
+          "supplyType": "zero_rated",
+          "sellerGstRegistered": true,
+          "customerGstRegistered": true
+        }
+      ],
+      "expected": {
+        "country": "SG",
+        "currency": "SGD",
+        "subtotalCents": 50000,
+        "taxRateBps": 0,
+        "taxCents": 0,
+        "totalCents": 50000,
+        "netGstPayableCents": 0,
+        "gstRegistrationRequired": false,
+        "documentType": "COMMERCIAL_INVOICE",
+        "appliedRuleIds": [
+          "SG-IRAS-GST-900",
+          "SG-IRAS-INV-1000",
+          "SG-IRAS-REG-1M"
+        ]
+      }
+    },
+    {
+      "name": "sg_item_by_item_rounding",
+      "args": [
+        {
+          "country": "SG",
+          "itemsCents": [
+            55,
+            55,
+            55
+          ],
+          "supplyType": "standard",
+          "roundingMethod": "item_by_item",
+          "sellerGstRegistered": true,
+          "customerGstRegistered": false
+        }
+      ],
+      "expected": {
+        "country": "SG",
+        "currency": "SGD",
+        "subtotalCents": 165,
+        "taxRateBps": 900,
+        "taxCents": 15,
+        "totalCents": 180,
+        "netGstPayableCents": 15,
+        "gstRegistrationRequired": false,
+        "documentType": "RECEIPT",
+        "appliedRuleIds": [
+          "SG-IRAS-GST-900",
+          "SG-IRAS-INV-1000",
+          "SG-IRAS-REG-1M"
+        ]
+      }
+    },
+    {
+      "name": "sg_with_input_tax_credit",
+      "args": [
+        {
+          "country": "SG",
+          "itemsCents": [
+            50000
+          ],
+          "inputTaxCents": 6000,
+          "supplyType": "standard",
+          "sellerGstRegistered": true,
+          "customerGstRegistered": true
+        }
+      ],
+      "expected": {
+        "country": "SG",
+        "currency": "SGD",
+        "subtotalCents": 50000,
+        "taxRateBps": 900,
+        "taxCents": 4500,
+        "totalCents": 54500,
+        "netGstPayableCents": -1500,
+        "gstRegistrationRequired": false,
+        "documentType": "SIMPLIFIED_TAX_INVOICE",
+        "appliedRuleIds": [
+          "SG-IRAS-GST-900",
+          "SG-IRAS-INV-1000",
+          "SG-IRAS-REG-1M"
+        ]
+      }
+    },
+    {
+      "name": "us_default_receipt",
+      "args": [
+        {
+          "country": "US",
+          "itemsCents": [
+            2900
+          ],
+          "supplyType": "standard",
+          "sellerGstRegistered": false
+        }
+      ],
+      "expected": {
+        "country": "US",
+        "currency": "USD",
+        "subtotalCents": 2900,
+        "taxRateBps": 0,
+        "taxCents": 0,
+        "totalCents": 2900,
+        "netGstPayableCents": 0,
+        "gstRegistrationRequired": false,
+        "documentType": "RECEIPT",
+        "appliedRuleIds": [
+          "US-DEFAULT-CURRENCY-USD",
+          "US-INVOICE-DOCUMENT-DEFAULT"
+        ]
+      }
+    },
+    {
+      "name": "empty_items_refused",
+      "args": [
+        {
+          "country": "SG",
+          "itemsCents": [],
+          "supplyType": "standard",
+          "sellerGstRegistered": true
+        }
+      ],
+      "error": "Error"
+    },
+    {
+      "name": "zero_amount_item",
+      "args": [
+        {
+          "country": "SG",
+          "itemsCents": [
+            0
+          ],
+          "supplyType": "standard",
+          "sellerGstRegistered": true,
+          "customerGstRegistered": true
+        }
+      ],
+      "expected": {
+        "country": "SG",
+        "currency": "SGD",
+        "subtotalCents": 0,
+        "taxRateBps": 900,
+        "taxCents": 0,
+        "totalCents": 0,
+        "netGstPayableCents": 0,
+        "gstRegistrationRequired": false,
+        "documentType": "SIMPLIFIED_TAX_INVOICE",
+        "appliedRuleIds": [
+          "SG-IRAS-GST-900",
+          "SG-IRAS-INV-1000",
+          "SG-IRAS-REG-1M"
+        ]
+      }
+    },
+    {
+      "name": "limit_simplified_ceiling",
+      "args": [
+        {
+          "country": "SG",
+          "itemsCents": [
+            91743
+          ],
+          "supplyType": "standard",
+          "sellerGstRegistered": true,
+          "customerGstRegistered": true
+        }
+      ],
+      "expected": {
+        "country": "SG",
+        "currency": "SGD",
+        "subtotalCents": 91743,
+        "taxRateBps": 900,
+        "taxCents": 8257,
+        "totalCents": 100000,
+        "netGstPayableCents": 8257,
+        "gstRegistrationRequired": false,
+        "documentType": "SIMPLIFIED_TAX_INVOICE",
+        "appliedRuleIds": [
+          "SG-IRAS-GST-900",
+          "SG-IRAS-INV-1000",
+          "SG-IRAS-REG-1M"
+        ]
+      }
+    },
+    {
+      "name": "negative_item_refused",
+      "args": [
+        {
+          "country": "SG",
+          "itemsCents": [
+            -100
+          ],
+          "supplyType": "standard",
+          "sellerGstRegistered": true
+        }
+      ],
+      "error": "Error"
+    },
+    {
+      "name": "invalid_country_refused",
+      "args": [
+        {
+          "country": "XX",
+          "itemsCents": [
+            1000
+          ],
+          "supplyType": "standard",
+          "sellerGstRegistered": true
+        }
+      ],
+      "error": "UnsupportedCountryError"
+    },
+    {
+      "name": "invalid_unregistered_over_threshold",
+      "args": [
+        {
+          "country": "SG",
+          "itemsCents": [
+            1000
+          ],
+          "supplyType": "standard",
+          "sellerGstRegistered": false,
+          "annualTaxableTurnoverCents": 100000001
+        }
+      ],
+      "error": "Error"
+    }
+  ]
+}
